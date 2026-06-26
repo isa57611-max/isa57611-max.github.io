@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>蘇子玹 | Digital Name Card</title>
+  <meta name="description" content="蘇子玹的個人自我介紹電子名片，支援繁體中文與英文、深淺色主題切換。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <canvas id="sparkleCanvas" aria-hidden="true"></canvas>
+  <div class="noise" aria-hidden="true"></div>
+  <div class="spotlight spotlight-one" aria-hidden="true"></div>
+  <div class="spotlight spotlight-two" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <a class="brand-mark" href="#home" aria-label="Back to top">
+      <span class="brand-gem" aria-hidden="true"></span>
+      <span data-i18n="brand">子玹名片</span>
+    </a>
+
+    <nav class="nav-links" aria-label="Primary navigation">
+      <a href="#about" data-i18n="navAbout">關於</a>
+      <a href="#profile" data-i18n="navProfile">亮點</a>
+      <a href="#contact" data-i18n="navContact">聯絡</a>
+    </nav>
+
+    <div class="toolbar" aria-label="Display controls">
+      <button class="pill-button" id="languageToggle" type="button" aria-label="Switch language">
+        <span class="button-icon" aria-hidden="true">文</span>
+        <span id="languageLabel">EN</span>
+      </button>
+      <button class="icon-button" id="themeToggle" type="button" aria-label="Switch color theme">
+        <span class="sun" aria-hidden="true"></span>
+        <span class="moon" aria-hidden="true"></span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero section-shell" id="home">
+      <div class="hero-copy">
+        <p class="eyebrow" data-i18n="heroEyebrow">粉藍系電子名片 / Public Health Student</p>
+        <h1>
+          <span data-i18n="heroName">蘇子玹</span>
+          <small data-i18n="heroAlias">Suuu, 台北夜讀派</small>
+        </h1>
+        <p class="hero-text" data-i18n="heroText">
+          台北醫學大學公共衛生學系學生，喜歡把健康數據、K-pop 應援與城市觀察混成閃閃發光的小宇宙。
+        </p>
+        <div class="hero-actions">
+          <a class="primary-button magnetic" href="#contact" data-i18n="heroCta">交換聯絡方式</a>
+          <a class="secondary-button magnetic" href="#profile" data-i18n="heroAlt">看我的資料卡</a>
+        </div>
+      </div>
+
+      <div class="hero-stage" aria-label="Profile visual card">
+        <div class="arch-lights" aria-hidden="true">
+          <span></span><span></span><span></span><span></span><span></span>
+        </div>
+        <div class="profile-orbit orbit-a" aria-hidden="true"></div>
+        <div class="profile-orbit orbit-b" aria-hidden="true"></div>
+        <article class="profile-card">
+          <div class="card-ribbon" data-i18n="cardRibbon">CARAT MODE ON</div>
+          <div class="portrait" aria-hidden="true">
+            <div class="portrait-hair"></div>
+            <div class="portrait-face"></div>
+            <div class="portrait-shirt"></div>
+            <div class="portrait-spark s1"></div>
+            <div class="portrait-spark s2"></div>
+            <div class="portrait-spark s3"></div>
+          </div>
+          <div class="profile-meta">
+            <p data-i18n="profileSchool">台北醫學大學</p>
+            <h2 data-i18n="profileDept">公共衛生學系</h2>
+            <span data-i18n="profileTag">Health Data / Fandom / Taipei</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="ticker" aria-label="Animated fandom ticker">
+      <div class="ticker-track">
+        <span>CARAT</span><span>ATINY</span><span>MY</span><span>PUBLIC HEALTH</span><span>PASTEL BLUE</span><span>SEOUL STAGE</span>
+        <span>CARAT</span><span>ATINY</span><span>MY</span><span>PUBLIC HEALTH</span><span>PASTEL BLUE</span><span>SEOUL STAGE</span>
+      </div>
+    </section>
+
+    <section class="section-shell about-grid" id="about">
+      <div class="section-heading">
+        <p class="eyebrow" data-i18n="aboutEyebrow">About Me</p>
+        <h2 data-i18n="aboutTitle">關於我</h2>
+      </div>
+      <div class="about-panel glass-panel">
+        <p data-i18n="aboutBody">
+          我是蘇子玹，公共衛生新鮮人。平常會整理流行病學筆記、追蹤城市健康議題，也會在深夜做一份「偶像舞台色票」當作讀書獎勵。自稱 CARAT、ATINY、MY，擅長把安靜的研究資料做成有節奏的視覺故事。
+        </p>
+        <div class="badge-row" aria-label="Identity badges">
+          <span>CARAT</span>
+          <span>ATINY</span>
+          <span>MY</span>
+          <span data-i18n="badgeTaipei">台北生活</span>
+        </div>
+      </div>
+      <div class="stats-grid">
+        <article class="stat-card glass-panel">
+          <strong data-count="17">0</strong>
+          <span data-i18n="statOne">份健康傳播企劃</span>
+        </article>
+        <article class="stat-card glass-panel">
+          <strong data-count="520">0</strong>
+          <span data-i18n="statTwo">張演唱會靈感截圖</span>
+        </article>
+        <article class="stat-card glass-panel">
+          <strong data-count="24">0</strong>
+          <span data-i18n="statThree">小時可愛能量待機</span>
+        </article>
+      </div>
+    </section>
+
+    <section class="section-shell profile-section" id="profile">
+      <div class="section-heading">
+        <p class="eyebrow" data-i18n="profileEyebrow">Shiny Data Cards</p>
+        <h2 data-i18n="profileTitle">動態資料卡</h2>
+      </div>
+
+      <div class="card-carousel">
+        <button class="round-button" id="prevCard" type="button" aria-label="Previous card">‹</button>
+        <article class="feature-card glass-panel" id="featureCard">
+          <p class="feature-kicker" id="featureKicker">01 / Study</p>
+          <h3 id="featureTitle">健康資料視覺化</h3>
+          <p id="featureText">喜歡把問卷、社群觀察和公共衛生指標整理成讓人一眼懂的圖表與故事。</p>
+        </article>
+        <button class="round-button" id="nextCard" type="button" aria-label="Next card">›</button>
+      </div>
+
+      <div class="interest-cloud" aria-label="Interests">
+        <span data-speed="1.2">Epidemiology</span>
+        <span data-speed="0.8">Dance Practice</span>
+        <span data-speed="1.5">Concert Diary</span>
+        <span data-speed="1">Health Equity</span>
+        <span data-speed="1.4">Pastel Moodboard</span>
+        <span data-speed="0.9">Cafe Mapping</span>
+      </div>
+    </section>
+
+    <section class="section-shell contact-section" id="contact">
+      <div class="section-heading">
+        <p class="eyebrow" data-i18n="contactEyebrow">Contact</p>
+        <h2 data-i18n="contactTitle">聯絡我</h2>
+      </div>
+
+      <div class="contact-layout">
+        <article class="contact-card glass-panel">
+          <span class="contact-icon" aria-hidden="true">@</span>
+          <div>
+            <p>Instagram</p>
+            <a href="https://www.instagram.com/saaaa_0524403" target="_blank" rel="noreferrer">saaaa_0524403</a>
+          </div>
+        </article>
+        <article class="contact-card glass-panel">
+          <span class="contact-icon" aria-hidden="true">✉</span>
+          <div>
+            <p>Email</p>
+            <a href="mailto:isa57611@gmail.com">isa57611@gmail.com</a>
+          </div>
+        </article>
+        <article class="contact-card glass-panel">
+          <span class="contact-icon" aria-hidden="true">⌁</span>
+          <div>
+            <p data-i18n="contactLocationLabel">活動範圍</p>
+            <span data-i18n="contactLocation">台北 / 信義 / 雙和 / 北醫附近咖啡店</span>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <span data-i18n="footerText">© 2026 蘇子玹。這是一份用假資料製作的粉藍電子名片。</span>
+  </footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
